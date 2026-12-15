@@ -148,16 +148,26 @@ directement (l'utilisateur l'a demandé ; donner le lien ensuite) :
 - **Titre** : `<chain>: <symptôme, état de la page> (v<version>)`.
 - **Report** : date, version, navigateur, langue, URL de la page, vue (GitHub : §2, « Sur quelle
   vue »), `release`, résumé de la ligne
-  du journal ; le nom de la branche, et des liens en **permalien sur le SHA du commit** :
-  `blob/<sha>/…/report.json` et `blob/<sha>/…/README.txt`, puis, pour le `.zip` et les
-  squelettes, le **dossier** — `tree/<sha>/diagnostics/<dossier>` et `tree/<sha>/…/skeletons` —
-  en nommant dans le texte quel squelette va avec quel relevé. Ne pas écrire de lien vers un
-  fichier dont le nom porte un identifiant (`cct-diagnostic-<horodatage>.zip`,
-  `skeletons/<id>.txt`) : entre l'outil et GitHub, ces adresses-là arrivent entourées
-  d'accents graves, donc non cliquables, et chaque nouvel envoi en ajoute. Observé sur #113,
-  puis sur #158 : en texte simple, puis en lien markdown à libellé simple, toujours abîmées ;
-  `report.json` et `README.txt`, au même SHA, jamais. Où la modification se produit n'est pas
-  mesuré. Après création ou mise à jour, relire le corps de l'issue et vérifier les liens ;
+  du journal ; le nom de la branche, et **un seul lien : le dossier du rapport, en permalien
+  sur le SHA du commit** — `tree/<sha>/diagnostics/<dossier>`. Nommer dans le texte ce qu'il
+  contient (`report.json`, `README.txt`, le `.zip`, `skeletons/`) et quel squelette va avec
+  quel relevé, sans lien vers ces fichiers.
+
+  Pourquoi le dossier seul : entre l'outil et GitHub, des adresses arrivent entourées
+  d'accents graves, donc non cliquables, et chaque nouvel envoi en ajoute. Ce qui a été
+  observé, issue par issue :
+  - #113, #158 : abîmés, les liens vers le `.zip` et vers `skeletons/<id>.txt`, en texte
+    simple comme en lien markdown ; intacts, `report.json` et `README.txt`.
+  - #228, #229 (2026-12-15) : abîmés AUSSI `report.json`, `README.txt` et le dossier
+    `…/skeletons` ; seul le lien vers `tree/<sha>/diagnostics/<dossier>` est resté intact. Le
+    fichier local envoyé était propre. Trois formes essayées, toutes abîmées de la même
+    façon : lien en ligne, corps envoyé en JSON (`gh api --input`), liens par référence
+    (`[x][r]` et `[r]: url`).
+
+  Où la modification se produit, et ce qui la déclenche, n'est pas mesuré. Un lien intact
+  une fois ne l'est donc pas d'office la fois suivante. Après création ou mise à jour,
+  relire le rendu de l'issue (`Accept: application/vnd.github.full+json`, champ
+  `body_html`), pas seulement son corps, et vérifier que le lien du dossier y est un `href`.
   `report.json` complet dans un `<details>`.
 - **What the skeleton shows** : l'extrait utile du squelette avec ses numéros de ligne, et la
   comparaison avec la capture — un tableau quand une seule chose diffère.
